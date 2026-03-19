@@ -1,0 +1,38 @@
+baseURL = "https://yourusername.github.io/"
+languageCode = "zh-cn"
+title = "我的个人主页"
+theme = ""
+
+[params]
+  # 个人信息 - 请修改为你的信息
+  author = "Demo User"
+  nickname = "Demo"
+  avatar = "/images/avatar.svg"
+  description = "Welcome to my personal homepage!"
+  welcomeMessage = "Good Morning, I'm"
+
+  # 品牌色
+  brandColor = "#35bfab"
+
+  # Live2D配置
+  [params.live2d]
+    enabled = true
+    model = "/live2d/model.json"
+
+  # 背景动画
+  [params.background]
+    enabled = true
+    blur = 50
+
+  # 访客统计
+  [params.analytics]
+    enabled = true
+    provider = "busuanzi"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    lineNos = true
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

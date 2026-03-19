@@ -1,0 +1,22 @@
+{
+  "links": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/HuangJunze2003",
+      "icon": "github",
+      "color": "#333"
+    },
+    {
+      "name": "Bilibili",
+      "url": "https://space.bilibili.com/315692701",
+      "icon": "bilibili",
+      "color": "#EC5D85"
+    },
+    {
+      "name": "邮箱",
+      "url": "mailto:demo@example.com",
+      "icon": "email",
+      "color": "#35bfab"
+    }
+  ]
+}

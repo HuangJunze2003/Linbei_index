@@ -1,0 +1,206 @@
+/* 主题色变量 */
+:root {
+  --color-brand: #35bfab;
+  --color-primary: #334f52;
+  --color-secondary: #7b888e;
+  --color-brand-secondary: #1fc9e7;
+  --color-bg: #eeeeee;
+  --color-border: #ffffff;
+  --color-card: rgba(255, 255, 255, 0.4);
+  --color-article: rgba(255, 255, 255, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  overflow-x: hidden;
+  cursor: url('/images/cursor.svg'), auto;
+}
+
+/* Canvas 背景 */
+#background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* 容器 */
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+}
+
+/* 卡片容器 */
+.cards-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+}
+
+/* 卡片基础样式 */
+.card {
+  position: absolute;
+  background: var(--color-card);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: move;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+}
+
+.card.dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+}
+
+/* 个人介绍卡片 */
+.profile-card {
+  width: 320px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: block;
+  border: 4px solid var(--color-brand);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.welcome-text {
+  font-size: 1.2rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+/* 社交链接卡片 */
+.social-card {
+  width: 280px;
+}
+
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: transform 0.3s;
+}
+
+.social-link:hover {
+  transform: scale(1.1);
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  font-size: 24px;
+}
+
+/* 日历卡片 */
+.calendar-card {
+  width: 320px;
+}
+
+.calendar {
+  width: 100%;
+}
+
+.calendar-header {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--color-brand);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.calendar-day.header {
+  font-weight: bold;
+  color: var(--color-secondary);
+}
+
+.calendar-day.today {
+  background: var(--color-brand);
+  color: white;
+  font-weight: bold;
+}
+
+/* 响应式 - 移动端 */
+@media (max-width: 768px) {
+  .cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .card {
+    position: relative !important;
+    width: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+    cursor: default;
+  }
+
+  .social-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

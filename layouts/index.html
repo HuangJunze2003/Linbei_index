@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="container">
+  <!-- 卡片容器 -->
+  <div id="cards-container" class="cards-wrapper">
+
+    <!-- 个人介绍卡片 -->
+    {{ partial "cards/profile.html" . }}
+
+    <!-- 社交链接卡片 -->
+    {{ partial "cards/social.html" . }}
+
+    <!-- 日历卡片 -->
+    {{ partial "cards/calendar.html" . }}
+
+  </div>
+</div>
+
+<!-- JavaScript -->
+{{ $main := resources.Get "js/main.js" }}
+<script src="{{ $main.RelPermalink }}"></script>
+{{ $cards := resources.Get "js/cards.js" }}
+<script src="{{ $cards.RelPermalink }}"></script>
+{{ $bg := resources.Get "js/background.js" }}
+<script src="{{ $bg.RelPermalink }}"></script>
+{{ $calendar := resources.Get "js/calendar.js" }}
+<script src="{{ $calendar.RelPermalink }}"></script>
+{{ end }}
